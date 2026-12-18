@@ -590,6 +590,9 @@ class Http2Parser {
             headersEndStream = false;
         }
 
+        // The header block is complete so stop referencing the stream to aid GC
+        hpackDecoder.compareAndSetHeaderEmitter(hpackDecoder.getHeaderEmitter(), Http2UpgradeHandler.HEADER_SINK);
+
         // We know from test above that buffer is empty so no need to force it to be cleared
         afterHeadersCompleteCleanUp(false);
     }
